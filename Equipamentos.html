@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" type="imagex/png" href="uscs-circle.png">
+    <title>Cadastro de Equipamentos - Clínica Médica</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #355ca7;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #0066ff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #e1872f;
+            transition: background-color 0.3s ease;
+        }
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #007bff;
+            outline: none;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <fieldset>
+            <h1>Cadastro de Equipamentos</h1>
+            <hr>
+            <br>
+            <p>Campos Obrigatórios (*)</p>
+            <form id="equipamentoForm">
+                <label for="nome">Nome do Equipamento: *</label>
+                <input type="text" id="nome" name="nome" placeholder="Digite o nome do equipamento" required>
+                <span class="error" id="nomeError"></span>
+
+                <label for="marca">Marca do Equipamento: *</label>
+                <input type="text" id="marca" name="marca" placeholder="Digite a marca do equipamento" required>
+                <span class="error" id="marcaError"></span>
+
+                <label for="tipo">Tipo do Equipamento: *</label>
+                <select id="tipo" name="tipo" required>
+                    <option value="">Selecione</option>
+                    <option value="Monitor Multiparâmetro">Monitor Multiparâmetro</option>
+                    <option value="Ventilador Pulmonar">Ventilador Pulmonar</option>
+                    <option value="Eletrocardiógrafo">Eletrocardiógrafo</option>
+                    <option value="Bomba de Infusão">Bomba de Infusão</option>
+                    <option value="Desfibrilador">Desfibrilador</option>
+                    <option value="Ultrassom">Ultrassom</option>
+                    <option value="Aparelho de Raios-X">Aparelho de Raios-X</option>
+                </select>
+                <span class="error" id="tipoError"></span>
+
+                <label for="categoria">Categoria do Equipamento: *</label>
+                <select id="categoria" name="categoria" required>
+                    <option value="">Selecione</option>
+                    <option value="Diagnóstico">Diagnóstico</option>
+                    <option value="Suporte à Vida">Suporte à Vida</option>
+                    <option value="Monitoramento">Monitoramento</option>
+                    <option value="Terapêutico">Terapêutico</option>
+                    <option value="Imagens">Imagens</option>
+                </select>
+                <span class="error" id="categoriaError"></span>
+
+                <label for="descricao">Descrição: *</label>
+                <textarea id="descricao" name="descricao" rows="5" style="resize: none;" placeholder="Insira a descrição do equipamento" required></textarea>
+                <label for="data_aquisicao">Data de Aquisição: *</label>
+                <input type="date" id="data_aquisicao" name="data_aquisicao" required>
+                <span class="error" id="dataAquisicaoError"></span>
+
+                <label for="data_vencimento">Data de Vencimento da Garantia: *</label>
+                <input type="date" id="data_vencimento" name="data_vencimento">
+                <span class="error" id="dataVencimentoError"></span>
+
+                <label for="departamento">Departamento: *</label>
+                <select id="departamento" name="departamento" required>
+                    <option value="">Selecione</option>
+                    <option value="UTI">UTI</option>
+                    <option value="Centro Cirúrgico">Centro Cirúrgico</option>
+                    <option value="Emergência">Emergência</option>
+                    <option value="Radiologia">Radiologia</option>
+                    <option value="Ambulatório">Ambulatório</option>
+                </select>
+                <span class="error" id="departamentoError"></span>
+
+                <label for="manuais">Manuais (PDF): *</label>
+                <input type="file" id="manuais" name="manuais" accept=".pdf" required>
+                <span class="error" id="manuaisError"></span>
+
+                <button type="submit">Cadastrar</button>
+            </form>
+        </fieldset>
+    </div>
+    <script>
+        function validarFormularioEquipamentos(event) {
+            event.preventDefault();
+        
+            const camposObrigatorios = [
+                { id: "nomeEquipamento", mensagem: "Nome do Equipamento" },
+                { id: "marcaEquipamento", mensagem: "Marca do Equipamento" },
+                { id: "tipoEquipamento", mensagem: "Tipo de Equipamento" },
+                { id: "categoriaEquipamento", mensagem: "Categoria do Equipamento" },
+                { id: "dataAquisicao", mensagem: "Data de Aquisição" },
+                { id: "dataGarantia", mensagem: "Data de Vencimento da Garantia" },
+                { id: "departamento", mensagem: "Departamento" },
+                { id: "manual", mensagem: "Manual em PDF" },
+                { id: "descricao", mensagem: "Descrição" },
+            ];
+        
+            let mensagensErro = [];
+            let camposInvalidos = [];
+        
+            document.querySelectorAll(".erro").forEach((campo) => campo.classList.remove("erro"));
+        
+            camposObrigatorios.forEach((campo) => {
+                const elemento = document.getElementById(campo.id);
+                if (elemento && !elemento.value.trim()) {
+                    mensagensErro.push(campo.mensagem);
+                    camposInvalidos.push(elemento);
+                    elemento.classList.add("erro");
+                }
+            });
+        
+            const dataAquisicao = document.getElementById("dataAquisicao").value;
+            const dataGarantia = document.getElementById("dataGarantia").value;
+        
+            if (dataAquisicao && dataGarantia && new Date(dataAquisicao) > new Date(dataGarantia)) {
+                mensagensErro.push("A Data de Aquisição deve ser anterior à Data de Garantia.");
+                camposInvalidos.push(document.getElementById("dataGarantia"));
+                document.getElementById("dataGarantia").classList.add("erro");
+            }
+        
+            const manual = document.getElementById("manual");
+            if (manual.files.length > 0 && manual.files[0].type !== "application/pdf") {
+                mensagensErro.push("O manual deve estar em formato PDF.");
+                camposInvalidos.push(manual);
+                manual.classList.add("erro");
+            }
+        
+            if (mensagensErro.length > 0) {
+                alert(`Por favor, corrija os seguintes campos:\n- ${mensagensErro.join("\n- ")}`);
+                camposInvalidos[0]?.focus();
+                return;
+            }
+        
+            alert("Cadastro de Equipamento realizado com sucesso!");
+            document.getElementById("equipamentosForm").reset(); 
+        }
+        
+        document.getElementById("equipamentosForm").addEventListener("submit", validarFormularioEquipamentos);
+        </script>
+        
+</body>
+</html>

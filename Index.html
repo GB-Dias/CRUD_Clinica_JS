@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" type="imagex/png" href="uscs-circle.png">
+    <title>Home</title>
+    <script>
+        function navigateTo(page) {
+            window.location.href = page;
+        }
+    </script>
+    <style>
+    body {
+        background-image: url('bgimageGIMP.jpg');
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: auto;
+        background-attachment: fixed;
+    }
+    nav button {
+        background-color: white;
+        color: #007bff;
+        border: 2px solid #007bff;
+        padding: 10px 20px;
+        margin: 5px;
+        font-size: 16px;
+        cursor: pointer;
+        border-radius: 4px;
+        transition: all 0.3s ease;
+    }
+    nav button:hover {
+        background-color: #e1872f;
+        color: white;
+        }
+    header {
+        background-color: #355ca7;
+        position: fixed;
+        top: 0px;
+        left: 0px;
+        width: 100%;
+        height: 100px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 99;
+    }
+    header h1 {
+        font-family: 'Times New Roman', Times, serif;
+        color: white;  
+    }
+    .logo {
+        height: auto;
+
+    }
+    a {
+        color: white;
+    }
+    
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo"><img src="uscs-circle.png" width="50%" alt="Logo"></div>
+        <h1>Clinica de atendimento USCS</h1>
+        <nav>
+            <button onclick="navigateTo('Paciente.html')">Pacientes</button>
+
+            <button onclick="navigateTo('Funcionario.html')">Funcionários</button>
+
+            <button onclick="navigateTo('cadastro-medicamentos.html')">Medicamentos</button>
+
+            <button onclick="navigateTo('Frota.html')">Frota</button>
+            
+            <button onclick="navigateTo('Equipamentos.html')">Equipamentos</button>
+        </nav>
+</body>
+</html>

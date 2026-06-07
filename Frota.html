@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" type="imagex/png" href="uscs-circle.png">
+    <title>Cadastro de Frota - Clínica Médica</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #355ca7;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        input, select, textarea {
+
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            margin-right: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #0066ff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #e1872f;
+            transition: background-color 0.3s ease;
+
+        }
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+        input[type="radio"] {
+            width: auto;
+            margin-right: 5px;
+      }
+      input:focus,
+      select:focus,
+      textarea:focus {
+            border-color: #007bff;
+            outline: none;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+      }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <fieldset>
+        <h1>Cadastro de Frota</h1>
+        <hr>
+        <br>
+        <p>Campos Obrigatórios (*)</p>
+        <form id="frotaForm">
+            <label for="placa">Placa do Veículo: *</label>
+            <input type="text" id="placa" name="placa" placeholder="Ex: ABC-1234 ou ABC1D23" required>
+            <span class="error" id="placaError"></span>
+
+            <label for="tipo">Tipo de Veículo: *</label>
+            
+            <label>
+                <input type="radio" id="Ambulâncias" name="tipo" value="Ambulâncias" checked />Ambulâncias
+            </label>
+            <label>
+                <input type="radio" id="Veículos_pacientes" name="tipo" value="Veículos_pacientes" />Veículos de transporte para pacientes
+            </label>
+            <label>
+                <input type="radio" id="Veículos_administrativo" name="tipo" value="Veículos_administrativo" />Veículos de suporte administrativo
+            </label>
+            <label>
+                <input type="radio" id="Motos" name="tipo" value="Motos" />Motos
+            </label>
+            <label>
+                <input type="radio" id="Veículos_especializados" name="tipo" value="Veículos_especializados" />Veículos especializados
+            </label>
+            <span class="error" id="tipoError"></span>
+
+            <label for="marca">Marca: *</label>
+            <input type="text" id="marca" name="marca" placeholder="Digite a marca" required>
+            <span class="error" id="marcaError"></span>
+
+            <label for="modelo">Modelo: *</label>
+            <input type="text" id="modelo" name="modelo" placeholder="Digite o modelo" required>
+            <span class="error" id="modeloError"></span>
+
+            <label for="ano">Ano do Veículo: *</label>
+            <select id="ano" name="ano" required>
+                <option>Ano</option>
+                <option>2024</option>
+                <option>2023</option>
+                <option>2022</option>
+                <option>2021</option>
+                <option>2020</option>
+                <option>2019</option>
+                <option>2018</option>
+                <option>2017</option>
+                <option>2016</option>
+                <option>2015</option>
+                <option>2014</option>
+             </select>
+            <span class="error" id="anoError"></span>
+
+            <label for="regiao">Região de Atuação (SP): *</label>
+            <select id="regiao" name="regiao" required>
+                <option value="">Selecione</option>
+                <option value="Norte">Norte</option>
+                <option value="Sul">Sul</option>
+                <option value="Leste">Leste</option>
+                <option value="Oeste">Oeste</option>
+                <option value="Central">Central</option>
+                <option value="ABC">ABC</option>
+                <option value="Todas">Todas as Regiões</option>
+            </select>
+            <span class="error" id="regiaoError"></span>
+
+            <label for="km">Quilometragem: *</label>
+            <input type="number" id="km" name="km" placeholder="Ex: 50000" required>
+            <span class="error" id="kmError"></span>
+
+            <label for="motoristas">Motoristas *</label>
+            <textarea style="resize: none" id="motoristas" name="motoristas" rows="3" placeholder="Ex: João, Maria, Jorge" required></textarea>
+            <span class="error" id="motoristasError"></span>
+
+            <button type="submit" >Cadastrar</button>
+        </fieldset>
+        </form>
+    </div>
+
+    <script>
+        function formatarPlaca(event) {
+            const input = event.target;
+
+            // Remove caracteres inválidos e mantém apenas letras e números
+            let valor = input.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+
+            // Adiciona o hífen após as três primeiras letras
+            if (valor.length > 3) {
+                valor = valor.slice(0, 3) + '-' + valor.slice(3);
+            }
+
+            // Limita a 8 caracteres, mas permite completar os dois últimos números
+            if (valor.length > 8) {
+                valor = valor.slice(0, 8);
+            }
+
+            input.value = valor;
+        }
+
+        document.getElementById('placa').addEventListener('input', formatarPlaca);
+
+        function validarForm(event) {
+            event.preventDefault();
+    
+            const form = document.getElementById('frotaForm');
+            const placa = document.getElementById('placa');
+            const tipo = document.getElementById('tipo');
+            const marca = document.getElementById('marca');
+            const modelo = document.getElementById('modelo');
+            const ano = document.getElementById('ano');
+            const regiao = document.getElementById('regiao');
+            const km = document.getElementById('km');
+            const motoristas = document.getElementById('motorista');
+    
+            const placaError = document.getElementById('placaError');
+            const tipoError = document.getElementById('tipoError');
+            const marcaError = document.getElementById('marcaError');
+            const modeloError = document.getElementById('modeloError');
+            const anoError = document.getElementById('anoError');
+            const regiaoError = document.getElementById('regiaoError');
+            const kmError = document.getElementById('kmError');
+            const motoristasError = document.getElementById('motoristaError');
+            
+            // Limpa mensagens de erro anteriores
+            placaError.textContent = '';
+            tipoError.textContent = '';
+            marcaError.textContent = '';
+            modeloError.textContent = '';
+            anoError.textContent = '';
+            regiaoError.textContent = '';
+            kmError.textContent = '';
+            motoristasError.textContent = '';
+            
+            let isValid = true;
+    
+            // Validação da placa
+            const regexPlaca = /^[A-Z]{3}-[0-9][A-Z0-9][0-9]{2}$/; // Formato antigo e mercosul
+            if (!regexPlaca.test(placa.value)) {
+                placaError.textContent = 'Insira um Formato válido: ABC-1234 ou ABC-1D23.';
+                isValid = false;
+            }
+   
+            // Validação da marca
+            if (marca.value.trim() === '') {
+                marcaError.textContent = 'A marca não pode estar vazia.';
+                isValid = false;
+            }
+    
+            // Validação do modelo
+            if (modelo.value.trim() === '') {
+                modeloError.textContent = 'O modelo não pode estar vazio.';
+                isValid = false;
+            }
+    
+            // Validação do ano
+            if (ano.value.trim() === '') {
+                anoError.textContent = 'O ano deve ser inserido.';
+                isValid = false;
+            }
+    
+            // Validação da região
+            if (regiao.value === '') {
+                regiaoError.textContent = 'Selecione uma região de atuação.';
+                isValid = false;
+            }
+    
+            // Validação da quilometragem
+            if (km.value < 0 || km.value.trim() === '') {
+                kmError.textContent = 'A quilometragem não deve ser menor que 0.';
+                isValid = false;
+            }
+    
+            // Validação dos motoristas
+            if (motoristas.value.trim() === '') {
+                motoristasError.textContent = 'Informe ao menos um motorista.';
+                isValid = false;
+            }  
+            
+            // Exibe mensagem de sucesso se tudo for válido
+            if (isValid) {
+                alert("Cadastro realizado com sucesso!");
+                document.getElementById("frotaForm").reset(); // Reseta o formulário
+            }
+        }
+
+        document.getElementById("frotaForm").addEventListener("submit", validarForm);
+
+    </script> 
+</body>
+</html>

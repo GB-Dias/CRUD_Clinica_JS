@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" type="imagex/png" href="uscs-circle.png">
+    <title>Cadastro de Frota - Clínica Médica</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #355ca7;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .gen {
+        display: inline-flex;  /* Align label and checkbox horizontally */
+        align-items: baseline; /* Align label and checkbox at baseline */
+    }
+    input[type="checkbox"] {
+        margin-top: 0;
+    }
+
+        input, select, textarea {
+
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            margin-right: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #0066ff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #e1872f;
+            transition: background-color 0.3s ease;
+
+        }
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <fieldset>
+        <h1>Cadastro de Medicamentos</h1>
+        <hr>
+        <br>
+        <p>Campos obrigatórios (*)</p>
+        <form id="medForm">
+            <label for="cod_med">Código de Medicamento: *</label>
+            <input type="number" id="cod_med" name="cod_med" placeholder="Ex: 1234567" required>
+            <span class="error" id="med_error"></span>
+
+            <label for="nome_med">Nome do Medicamento: *</label>
+            <input type="text" id="nome_med" name="nome_med" placeholder="Ex: Amoxicilina" required>
+            <span class="error" id="nome_med_error"></span>
+
+            <label for="cod_anvisa">Registro Anvisa: *</label>
+            <input type="number" id="cod_anvisa" name="cod_anvisa" placeholder="Ex: 123456789" required>
+            <span class="error" id="anvisa_error"></span>
+
+            <label for="lote">Lote: *</label>
+            <input type="number" id="lote_med" name="lote_med" placeholder="Ex: 1234567" required>
+            <span class="error" id="lote_error"></span>
+
+            <label for="validade">Validade: *</label>
+            <input type="date" id="validade" name="validade" required>
+            <span class="error" id="validade_error"></span>
+            
+            <label for="tarja">Tarja: *</label>
+            <select id="tarja" name="tarja" required>
+                <option value="">Selecione</option>
+                <option value="SemTarja">Sem Tarja</option>
+                <option value="TarjaVermelha">Tarja Vermelha</option>
+                <option value="TarjaVermelhaRestr">Tarja Vermelha com Restrição</option>
+                <option value="TarjaPreta">Tarja Preta</option>
+            </select>
+            <span class="error" id="tarjaError"></span>
+            
+            <div class="gen">
+            <label for="medgen">Medicamento Genérico:</label>
+            <input type="checkbox" id="medgen" name="medgen" >
+            <span class="error" id="medgen_error"></span>
+             </div>
+             
+            <label for="class_terap">Classe Terapeutica: *</label>
+            <select id="class_terap" name="class_terap" required>
+                <option value="4-DIMETILAMINOFENOL">4-DIMETILAMINOFENOL</option>
+                <option value="ABACATE E AZEITE DE SEMENTE DE SOJA INSAPONIFICÁVEIS">ABACATE E AZEITE DE SEMENTE DE SOJA INSAPONIFICÁVEIS</option>
+                <option value="ABACAVIR">ABACAVIR</option>
+                <option value="ABARELIX">ABARELIX</option>
+                <option value="ABATACEPTE">ABATACEPTE</option>
+                <option value="ABÉTIMO">ABÉTIMO</option>
+                <option value="ACAMPROSATO">ACAMPROSATO</option>
+                <option value="ACEBUTOLOL">ACEBUTOLOL</option>
+                <option value="ACETARSOL">ACETARSOL</option>
+                <option value="ACETATO DE ZINCO">ACETATO DE ZINCO</option>
+                <option value="ACETILCISTEÍNA">ACETILCISTEÍNA</option>
+                <option value="ACETONIDO DE FLUOCINOLONA ASSOCIADO COM ANTISSÉPTICOS">ACETONIDO DE FLUOCINOLONA ASSOCIADO COM ANTISSÉPTICOS</option>
+                <option value="ACTH E SIMILARES">ACTH E SIMILARES</option>
+                <option value="ADALIMUMABE">ADALIMUMABE</option>
+                <option value="ADRENÉRGICOS E OUTROS AGENTES PARA DOENÇA OBSTRUTIVA DAS VIAS AÉREAS">ADRENÉRGICOS E OUTROS AGENTES PARA DOENÇA OBSTRUTIVA DAS VIAS AÉREAS</option>
+                <option value="ADRENÉRGICOS, PARA INALAÇÃO">ADRENÉRGICOS, PARA INALAÇÃO</option>
+                <option value="ADSORVENTES E ANTIFISETICOS INTESTINAIS SIMPLES">ADSORVENTES E ANTIFISETICOS INTESTINAIS SIMPLES</option>
+                <option value="ADSTRINGENTE E EMOLIENTE">ADSTRINGENTE E EMOLIENTE</option>
+                <option value="AGENTE IMUNOSUPRESSOR">AGENTE IMUNOSUPRESSOR</option>
+                <option value="AGENTE PARALISANTE NEUROMUSCULAR">AGENTE PARALISANTE NEUROMUSCULAR</option>
+                <option value="AGENTE QUELANTE DE FERRO">AGENTE QUELANTE DE FERRO</option>
+                <option value="AGENTES ADRENÉRGICOS E DOPAMINÉRGICOS">AGENTES ADRENÉRGICOS E DOPAMINÉRGICOS</option>
+                <option value="AGENTES ANTI-INFLAMATÓRIOS">AGENTES ANTI-INFLAMATÓRIOS</option>
+                <option value="AGENTES ANTI-INFLAMATÓRIOS E ANTI-INFECCIOSOS EM ASSOCIAÇÃO">AGENTES ANTI-INFLAMATÓRIOS E ANTI-INFECCIOSOS EM ASSOCIAÇÃO</option>
+                <option value="AGENTES ANTI-INFLAMATÓRIOS, NÃO ESTEROIDAIS">AGENTES ANTI-INFLAMATÓRIOS, NÃO ESTEROIDAIS</option>
+                <option value="AGENTES ANTIINFLAMATÓRIOS INTESTINAIS">AGENTES ANTIINFLAMATÓRIOS INTESTINAIS</option>
+                <option value="AGENTES ANTIINFLAMATÓRIOS/ANTIREUMÁTICOS EM ASSOCIAÇÃO">AGENTES ANTIINFLAMATÓRIOS/ANTIREUMÁTICOS EM ASSOCIAÇÃO</option>
+                <option value="AGENTES ANTINEOPLÁSICOS">AGENTES ANTINEOPLÁSICOS</option>
+                <option value="AGENTES ANTINEOPLÁSICOS E IMUNOMODULADORES">AGENTES ANTINEOPLÁSICOS E IMUNOMODULADORES</option>
+                <option value="AGENTES ANTINEOVASCULARIZAÇÃO">AGENTES ANTINEOVASCULARIZAÇÃO</option>
+                <option value="AGENTES ANTIPARATIREÓIDE">AGENTES ANTIPARATIREÓIDE</option>
+                <option value="AGENTES ANTITROMBÓTICOS">AGENTES ANTITROMBÓTICOS</option>
+                <option value="AGENTES BETABLOQUEADORES">AGENTES BETABLOQUEADORES</option>
+                <option value="AGENTES BETABLOQUEADORES E VASODILATADORES">AGENTES BETABLOQUEADORES E VASODILATADORES</option>
+                <option value="AGENTES CONTRA DOENÇAS OBSTRUTIVAS DAS VIAS AÉREAS">AGENTES CONTRA DOENÇAS OBSTRUTIVAS DAS VIAS AÉREAS</option>
+                <option value="AGENTES DE DIAGNÓSTICO">AGENTES DE DIAGNÓSTICO</option>
+                <option value="AGENTES DESTOXIFICANTES PARA TRATAMENTOS ANTINEOPLÁSICOS">AGENTES DESTOXIFICANTES PARA TRATAMENTOS ANTINEOPLÁSICOS</option>
+                <option value="AGENTES DIAGNOSTICOS NAO RADIOATIVOS">AGENTES DIAGNOSTICOS NAO RADIOATIVOS</option>
+                <option value="AGENTES DIAGNOSTICOS RADIOATIVOS">AGENTES DIAGNOSTICOS RADIOATIVOS</option>
+                <option value="AGENTES MODIFICADORES DE LIPÍDEOS">AGENTES MODIFICADORES DE LIPÍDEOS</option>
+                <option value="ALBENDAZOL">ALBENDAZOL</option>
+                <option value="ALBUMINA">ALBUMINA</option>
+                <option value="ALCALOIDE DA VINCA">ALCALOIDE DA VINCA</option>
+                <option value="ALERGENOS">ALERGENOS</option>
+                <option value="ALOPURINOL">ALOPURINOL</option>
+                <option value="AMEBICIDA">AMEBICIDA</option>
+                <option value="AMINOGLICOSIDEOS">AMINOGLICOSIDEOS</option>
+                <option value="ANABOLIZANTES SIMPLES">ANABOLIZANTES SIMPLES</option>
+                <option value="ANALGESICOS">ANALGESICOS</option>
+                <option value="ANALOGO SINTETICO DA VITAMINA D">ANALOGO SINTETICO DA VITAMINA D</option>
+                <option value="ANESTESICOS">ANESTESICOS</option>
+                <option value="ANESTÉSICOS LOCAIS">ANESTÉSICOS LOCAIS</option>
+                <option value="ANOREXICOS SIMPLES">ANOREXICOS SIMPLES</option>
+                <option value="ANSIOLITICOS SIMPLES">ANSIOLITICOS SIMPLES</option>
+                <option value="ANTI-FUNGICOS">ANTI-FUNGICOS</option>
+                <option value="ANTI-HIPERTENSIVOS">ANTI-HIPERTENSIVOS</option>
+                <option value="ANTI-INFECCIOSOS">ANTI-INFECCIOSOS</option>
+                <option value="ANTIULCEROSOS">ANTIULCEROSOS</option>
+                <option value="ANTIBIÓTICOS">ANTIBIÓTICOS</option>
+                <option value="ANTICOAGULANTES">ANTICOAGULANTES</option>
+                <option value="ANTICOLINÉRGICOS">ANTICOLINÉRGICOS</option>
+                <option value="ANTICONVULSIVANTES">ANTICONVULSIVANTES</option>
+                <option value="ANTIDEPRESSIVOS">ANTIDEPRESSIVOS</option>
+                <option value="ANTIDIABETICOS">ANTIDIABETICOS</option>
+                <option value="ANTIDIARREICOS">ANTIDIARREICOS</option>
+                <option value="ANTIDOTOS">ANTIDOTOS</option>
+                <option value="ANTIEMÉTICOS E ANTINAUSEANTES">ANTIEMÉTICOS E ANTINAUSEANTES</option>
+                <option value="ANTIEPILÉPTICOS">ANTIEPILÉPTICOS</option>
+                <option value="ANTIFÚNGICOS PARA USO SISTÊMICO">ANTIFÚNGICOS PARA USO SISTÊMICO</option>
+                <option value="ANTIGLAUCOMATOSOS">ANTIGLAUCOMATOSOS</option>
+                <option value="ANTIMICÓTICOS PARA USO SISTÊMICO">ANTIMICÓTICOS PARA USO SISTÊMICO</option>
+                <option value="ANTINEOPLASICOS CITOTOXICOS">ANTINEOPLASICOS CITOTOXICOS</option>
+                <option value="ANTIPSICÓTICOS">ANTIPSICÓTICOS</option>
+                <option value="ANTIVIRAIS">ANTIVIRAIS</option>
+                <option value="APIXABAN">APIXABAN</option>
+                <option value="BIFOSFONATOS , ASSOCIAÇÕES">BIFOSFONATOS , ASSOCIAÇÕES</option>
+                <option value="BETABLOQUEADORES SIMPLES">BETABLOQUEADORES SIMPLES</option>
+                <option value="BRONCODILATADORES">BRONCODILATADORES</option>
+                <option value="CALCITRIOL">CALCITRIOL</option>
+                <option value="CEFUROXIMA">CEFUROXIMA</option>
+                <option value="CERATOLITICOS_E_CERATOPLASTICOS">CERATOLÍTICOS E CERATOPLÁSTICOS</option>
+<option value="CETOPROFENO">CETOPROFENO</option>
+<option value="CIANOCOBALAMINA">CIANOCOBALAMINA</option>
+<option value="CICATRIZANTES">CICATRIZANTES</option>
+<option value="CITOPROTETOR_DAS_VIAS_URINARIAS">CITOPROTETOR DAS VIAS URINÁRIAS</option>
+<option value="CITOSTATICOS_ALQUILANTES">CITOSTÁTICOS ALQUILANTES</option>
+<option value="CLASSE_DAS_TETRACICLINAS">CLASSE DAS TETRACICLINAS</option>
+<option value="CLORANFENICOL_E_ANALOGOS">CLORANFENICOL E ANÁLOGOS</option>
+<option value="COADJUVANTE_NO_TRATAMENTO_DO_CLIMATERIO">COADJUVANTE NO TRATAMENTO DO CLIMATÉRIO</option>
+<option value="COLAGOGOS_E_COLERETICOS">COLAGOGOS E COLERÉTICOS</option>
+<option value="COLAGOGOS_COLERETICOS_E_HEPATOPROTETORES">COLAGOGOS, COLERÉTICOS E HEPATOPROTETORES</option>
+<option value="COLECALCIFEROL">COLECALCIFEROL</option>
+<option value="COLIRIOS_ISOSMOTICOS_SALINOS_SIMPLES">COLÍRIOS ISOSMÓTICOS SALINOS SIMPLES</option>
+<option value="COMPLEXO_VITAMINICO_B">COMPLEXO VITAMÍNICO B (SOMENTE)</option>
+<option value="CONCENTRADOS_PARA_HEMODIALISE">CONCENTRADOS PARA HEMODIÁLISE</option>
+<option value="CONTRACEPTIVOS_DE_EMERGENCIA">CONTRACEPTIVOS DE EMERGÊNCIA</option>
+<option value="CONTRACEPTIVOS_HORMONAIS_PARA_USO_SISTEMICO">CONTRACEPTIVOS HORMONAIS PARA USO SISTÊMICO</option>
+<option value="CONTRASTES_RADIOLOGICOS">CONTRASTES RADIOLÓGICOS</option>
+<option value="CORRELATO_DE_MEDICAMENTO">CORRELATO DE MEDICAMENTO</option>
+<option value="CORTICOSTEROIDES_TOPICOS">CORTICOSTEROIDES TÓPICOS</option>
+<option value="CORTICOSTEROIDES_DE_ACAO_LOCAL">CORTICOSTERÓIDES DE AÇÃO LOCAL</option>
+<option value="CORTICOSTEROIDES_E_ANTIINFECCIOSOS_EM_ASSOCIACAO">CORTICOSTERÓIDES E ANTI-INFECCIOSOS EM ASSOCIAÇÃO</option>
+<option value="CREME">CREME</option>
+<option value="CREME_DERMATOLOGICO">CREME DERMATOLÓGICO</option>
+<option value="CURATIVOS_MEDICAMENTOSOS">CURATIVOS MEDICAMENTOSOS</option>
+<option value="DEMULCENTES_E_OUTROS_MED_USO_ORAL_P_TRATAM_OROFARINGE">DEMULCENTES E OUTROS MEDS. USO ORAL P/ TRATAM. OROFARINGE</option>
+<option value="DENOSUMABE">DENOSUMABE</option>
+<option value="DEPRESSORES_UTERINOS">DEPRESSORES UTERINOS</option>
+<option value="DERIVADOS_DA_PIPERAZINA">DERIVADOS DA PIPERAZINA</option>
+<option value="DERIVADOS_DO_INDOL">DERIVADOS DO INDOL</option>
+<option value="DERIVADOS_DO_NITROFURANO">DERIVADOS DO NITROFURANO</option>
+<option value="DERIVADOS_DO_SANGUE_E_SUBSTITUTOS">DERIVADOS DO SANGUE E SUBSTITUTOS</option>
+<option value="DERIVADOS_DO_ACIDO_ACETICO_E_SUBSTANCIAS_RELACIONADAS">DERIVADOS DO ÁCIDO ACÉTICO E SUBSTÂNCIAS RELACIONADAS</option>
+<option value="DERIVADOS_DO_ACIDO_PROPIONICO">DERIVADOS DO ÁCIDO PROPIÔNICO</option>
+<option value="DERIVADOS_IMIDAZOLICOS_E_TRIAZOLICOS">DERIVADOS IMIDAZÓLICOS E TRIAZÓLICOS</option>
+<option value="DESCONGESTIONANTES_E_ANTIALERGICOS">DESCONGESTIONANTES E ANTIALÉRGICOS</option>
+<option value="DESCONGESTIONANTES_E_OUTRAS_PREPARACOES_NASAIS_PARA_USO_TOPICO">DESCONGESTIONANTES E OUTRAS PREPARAÇÕES NASAIS PARA USO TÓPICO</option>
+<option value="DESCONGESTIONANTES_NASAIS_PARA_USO_SISTEMICO">DESCONGESTIONANTES NASAIS PARA USO SISTÊMICO</option>
+<option value="DESCONGESTIONANTES_NASAIS_SISTEMICOS">DESCONGESTIONANTES NASAIS SISTÊMICOS</option>
+<option value="DESCONGESTIONANTES_NASAIS_TOPICOS">DESCONGESTIONANTES NASAIS TÓPICOS</option>
+<option value="DESCONGESTIONANTES_OFTALMICOS">DESCONGESTIONANTES OFTÁLMICOS</option>
+<option value="DESLORATADINA">DESLORATADINA</option>
+<option value="DESMELANIZANTES">DESMELANIZANTES</option>
+<option value="DEXCETOPROFENO">DEXCETOPROFENO</option>
+<option value="DIAZEPINAS_OXAPINAS_E_TIAZEPINAS_COM_ATIVIDADE_ANTIPSICOTICA">DIAZEPINAS, OXAPINAS E TIAZEPINAS COM ATIVIDADE ANTIPSICÓTICA</option>
+<option value="DIGESTIVO_ANTIMETICOS_E_ANTINAUSEANTES">DIGESTIVO ANTIMÉTICOS E ANTINAUSEANTES</option>
+<option value="DIGESTIVOS_ASSOCIACOES_MEDICAMENTOSAS">DIGESTIVOS-ASSOCIAÇÕES MEDICAMENTOSAS</option>
+<option value="DIGOXINA">DIGOXINA</option>
+<option value="DILUENTES_E_VEICULOS_DE_MEDICAMENTOS">DILUENTES E VEÍCULOS DE MEDICAMENTOS</option>
+<option value="DIOSMINA">DIOSMINA</option>
+<option value="DIOSMINA_ASSOCIACOES_CONTENDO">DIOSMINA, ASSOCIAÇÕES CONTENDO</option>
+<option value="DIPIRONA">DIPIRONA</option>
+<option value="DIURETICOS">DIURÉTICOS</option>
+<option value="DIURETICOS_ASSOC_A_OUTROS_FARMACOS_EXCL_ANTI_HIPERTENSIVOS">DIURÉTICOS ASSOC. A OUTROS FÁRMACOS EXCL. ANTI-HIPERTENSIVOS</option>
+<option value="DIURETICOS_ASSOCIADOS_A_BETABLOQUEADORES">DIURÉTICOS ASSOCIADOS A BETABLOQUEADORES</option>
+<option value="DIURETICOS_OSMOTICO">DIURÉTICOS OSMÓTICO</option>
+<option value="DIURETICOS_SIMPLES">DIURÉTICOS SIMPLES</option>
+<option value="DOCETAXEL">DOCETAXEL</option>
+<option value="DONEPEZILA">DONEPEZILA</option>
+<option value="DOPA_E_DERIVADOS_DA_DOPA">DOPA E DERIVADOS DA DOPA</option>
+<option value="EDULCORANTES">EDULCORANTES</option>
+<option value="ELETROLITOS_SIMPLES">ELETRÓLITOS SIMPLES</option>
+<option value="ELETROLITOS">ELETRÓLITOS</option>
+<option value="EmolientesEProtetoresDaPeleEMucosas">Emolientes e Protetores da Pele e Mucosas</option>
+<option value="EmolientesEProtetoresOftalmicos">Emolientes e Protetores Oftálmicos</option>
+<option value="Enemas">Enemas</option>
+<option value="EnsimasAntineoplasicas">Ensimas Antineoplásicas</option>
+<option value="EnzimaParaReposicao">Enzima para Reposição</option>
+<option value="EnzimasDigestivas">Enzimas Digestivas</option>
+<option value="Ertapenem">Ertapenem</option>
+<option value="EscabicidasEOutrosEctoparasiticidas">Escabicidas e Outros Ectoparasiticidas</option>
+<option value="EsclerosantesECoagulantes">Esclerosantes e Coagulantes</option>
+<option value="EspermaticidasTopicos">Espermaticidas Tópicos</option>
+<option value="Esquistossomicidas">Esquistossomicidas</option>
+<option value="EstimulantesDoApetite">Estimulantes do Apetite</option>
+<option value="EstimulantesRespiratorios">Estimulantes Respiratórios</option>
+<option value="EstrogenosAssocsAOutrosFarmacosExclusiveAndrogenos">Estrogênios Assoc. a Outros Fármacos Exclusive Andrógenos</option>
+<option value="EstrogenosSimples">Estrogênios Simples</option>
+<option value="Estrogenos">Estrogênios</option>
+<option value="Etilenoiminas">Etilenoiminas</option>
+<option value="Eupetico">Eupético</option>
+<option value="Expectorantes">Expectorantes</option>
+<option value="ExpectorantesBalsamicosEMucolitico">Expectorantes Balsâmicos e Mucolítico</option>
+<option value="ExpectorantesExcluindoAssociacoesComAntitussigenos">Expectorantes Excluindo Associações com Antitussígenos</option>
+<option value="ExpectorantesSimples">Expectorantes Simples</option>
+<option value="FatorDeLiberacaoDoHormonioDoCrescimentoHumano">Fator de Liberação do Hormônio do Crescimento Humano</option>
+<option value="FatorVIIIDaCoagulacao">Fator VIII da Coagulação</option>
+<option value="Fenoxipenicilinas">Fenoxipenicilinas</option>
+<option value="Fexofenadina">Fexofenadina</option>
+<option value="Fibratos">Fibratos</option>
+<option value="FibrinoliticosEProteoliticos">Fibrinolíticos e Proteolíticos</option>
+<option value="Fitomenadiona">Fitomenadiona</option>
+<option value="FitoterapicoComposto">Fitoterápico Composto</option>
+<option value="FitoterapicoSimples">Fitoterápico Simples</option>
+<option value="FitoterapicosAssociados">Fitoterápicos Associados</option>
+<option value="Flumazenil">Flumazenil</option>
+<option value="Fluoroquilononas">Fluoroquilononas</option>
+<option value="Fluoroquinolonas">Fluoroquinolonas</option>
+<option value="FormulacoesDeSaisParaReidratacaoOral">Formulações de Sais para Reidratação Oral</option>
+<option value="Fosfomicina">Fosfomicina</option>
+<option value="FracoesDoSangueOuPlasmaExcetoGamaglobulina">Frações do Sangue ou Plasma Exceto Gamaglobulina</option>
+<option value="FarmacosParaOTratamentoDaHipercalemiaEHiperfosfatemia">Fármacos para o Tratamento da Hipercalemia e Hiperfosfatemia</option>
+<option value="FarmacosRelacionadosABenzodiazepina">Fármacos Relacionados à Benzodiazepina</option>
+<option value="Gabapentina">Gabapentina</option>
+<option value="Gangliosideo">Gangliosídeo</option>
+<option value="GinkgoBiloba">Ginkgo Biloba</option>
+<option value="GlicocorticoidesSistemicos">Glicocorticóides Sistêmicos</option>
+<option value="GlicocorticoidesSistemicosAssociacoesMedicamentosas">Glicocorticóides Sistêmicos - Associações Medicamentosas</option>
+<option value="GlicocorticoidesTopSimpexcuUsoOftalm">Glicocorticóides Top. Simp. Exc. Uso Oftalm.</option>
+<option value="GlicocorticoidesTopicoOftalmologicoSimples">Glicocorticóides Tópico Oftalmológico Simples</option>
+<option value="GlicocorticoidesTopicosAssociacaoMedicamentosa">Glicocorticóides Tópicos - Associação Medicamentosa</option>
+<option value="Glicocorticoides">Glicocorticóides</option>
+<option value="GlicopeptideosAntibacterianos">Glicopeptídeos Antibacterianos</option>
+<option value="GlicosideosCardiacos">Glicosídeos Cardíacos</option>
+<option value="Hansenostaticos">Hansenostáticos</option>
+<option value="HemodialiticosEHemofiltrados">Hemodiáliticos e Hemofiltrados</option>
+<option value="HemostaticosLocais">Hemostáticos Locais</option>
+<option value="HepatoprotetoresELipotropicos">Hepatoprotetores e Lipotrópicos</option>
+<option value="Hexetidina">Hexetidina</option>
+<option value="Hipertensor">Hipertensor</option>
+<option value="Hipnoticos">Hipnóticos</option>
+<option value="HipnoticosESedativos">Hipnóticos e Sedativos</option>
+<option value="HipnoticosESedativosEmAssociacaoExcluindoBarbituricos">Hipnóticos e Sedativos em Associação, Excluindo Barbitúricos</option>
+<option value="HipoglicemianteOral">Hipoglicemiante Oral</option>
+<option value="HomeostasiaDoCalcio">Homeostasia do Cálcio</option>
+<option value="HormonioGonadotrofico">Hormônio Gonadotrófico</option>
+<option value="HORMONIO HIPOCALCEMICO">HORMONIO HIPOCALCEMICO</option>
+<option value="HORMONIO HIPOTALAMICO-ANALOGO DA SOMATOSTATINA">HORMONIO HIPOTALAMICO-ANALOGO DA SOMATOSTATINA</option>
+<option value="HORMONIO PARATIREOIDIANO">HORMONIO PARATIREOIDIANO</option>
+<option value="HORMONIO RECOMBINANTE DO CRESCIMENTO HUMANO">HORMONIO RECOMBINANTE DO CRESCIMENTO HUMANO</option>
+<option value="HORMONIOS CORTICOSTEROIDES">HORMONIOS CORTICOSTEROIDES</option>
+<option value="HORMONIOS DA HIPOFISE">HORMONIOS DA HIPOFISE</option>
+<option value="HORMONIOS DA TIREOIDE E ANTITIREOIDEANOS">HORMONIOS DA TIREOIDE E ANTITIREOIDEANOS</option>
+<option value="HORMONIOS DE USO TOPICO GINECOLOGICO">HORMONIOS DE USO TOPICO GINECOLOGICO</option>
+<option value="HORMONIOS SEXUAIS EXCLUSIVE OCITOCICOS">HORMONIOS SEXUAIS EXCLUSIVE OCITOCICOS</option>
+<option value="HORMONIOS TIREOIDEANOS (ASSOC MEDIC COM OUTROS FARMACOS)">HORMONIOS TIREOIDEANOS (ASSOC MEDIC COM OUTROS FARMACOS)</option>
+<option value="HORMONIOS TIREOIDEANOS SIMPLES OU ASSOCIADOS ENTRE SI">HORMONIOS TIREOIDEANOS SIMPLES OU ASSOCIADOS ENTRE SI</option>
+<option value="HORMONIS GONADOTROFICOS E OUTROS ESTIMULANTES DA OVULAÇAO">HORMONIS GONADOTROFICOS E OUTROS ESTIMULANTES DA OVULAÇAO</option>
+<option value="HORMÔNIO DA PARATIRÓIDE">HORMÔNIO DA PARATIRÓIDE</option>
+<option value="HORMÔNIOS DA TIRÓIDE">HORMÔNIOS DA TIRÓIDE</option>
+<option value="HORMÔNIOS LIBERADORES DE ANTIGONADOTROFINAS">HORMÔNIOS LIBERADORES DE ANTIGONADOTROFINAS</option>
+<option value="IBUPROFENO">IBUPROFENO</option>
+<option value="IMUNODEPRESSOR">IMUNODEPRESSOR</option>
+<option value="IMUNOESTIMULANTES">IMUNOESTIMULANTES</option>
+<option value="IMUNOESTIMULANTES, EXCLUSIVE VACINAS E IMUNOGLOBULINAS">IMUNOESTIMULANTES, EXCLUSIVE VACINAS E IMUNOGLOBULINAS</option>
+<option value="IMUNOGLOBULINAS">IMUNOGLOBULINAS</option>
+<option value="IMUNOGLOBULINAS">IMUNOGLOBULINAS</option>
+<option value="IMUNOGLOBULINAS HUMANAS NORMAIS">IMUNOGLOBULINAS HUMANAS NORMAIS</option>
+<option value="IMUNOGLOBULINAS HUMANAS NORMAIS PARA ADMINISTRAÇÃO INTRAVASCULAR">IMUNOGLOBULINAS HUMANAS NORMAIS PARA ADMINISTRAÇÃO INTRAVASCULAR</option>
+<option value="IMUNOMODULADOR">IMUNOMODULADOR</option>
+<option value="IMUNOPROTECAO">IMUNOPROTECAO</option>
+<option value="IMUNOSSUPRESSORES">IMUNOSSUPRESSORES</option>
+<option value="IMUNOSSUPRESSORES">IMUNOSSUPRESSORES</option>
+<option value="IMUNOSSUPRESSORES SELETIVOS">IMUNOSSUPRESSORES SELETIVOS</option>
+<option value="IMUNOSUPRESSOR">IMUNOSUPRESSOR</option>
+<option value="INIBIDOR DA ALFA-REDUTASE">INIBIDOR DA ALFA-REDUTASE</option>
+<option value="INIBIDORES DA BOMBA DE PRÓTONS">INIBIDORES DA BOMBA DE PRÓTONS</option>
+<option value="INIBIDORES DA ENZIMA CONVERSORA DA ANGIOTENSINA, ASSOCIAÇÕES">INIBIDORES DA ENZIMA CONVERSORA DA ANGIOTENSINA, ASSOCIAÇÕES</option>
+<option value="INIBIDORES DA ENZIMA CONVERSORA DA ANGIOTENSINA, MONODROGA">INIBIDORES DA ENZIMA CONVERSORA DA ANGIOTENSINA, MONODROGA</option>
+<option value="INIBIDORES DA ENZIMA CONVERSORA DA ANGIOTENSINA, MONODROGA">INIBIDORES DA ENZIMA CONVERSORA DA ANGIOTENSINA, MONODROGA</option>
+<option value="INIBIDORES DA PROLACTINA">INIBIDORES DA PROLACTINA</option>
+<option value="INIBIDORES DA PROTEÍNA QUINASE">INIBIDORES DA PROTEÍNA QUINASE</option>
+<option value="INIBIDORES DAS INTERLEUCINAS">INIBIDORES DAS INTERLEUCINAS</option>
+<option value="INIBIDORES DIRETO DO FATOR XA">INIBIDORES DIRETO DO FATOR XA</option>
+<option value="INIBIDORES DO CO-TRANSPORTADOR SÓDIO-GLICOSE 2 (SGLT2)">INIBIDORES DO CO-TRANSPORTADOR SÓDIO-GLICOSE 2 (SGLT2)</option>
+<option value="INIBIDORES DOS HORMÔNIOS DE CRESCIMENTO">INIBIDORES DOS HORMÔNIOS DE CRESCIMENTO</option>
+<option value="INIBIDORES ENZIMÁTICOS">INIBIDORES ENZIMÁTICOS</option>
+<option value="INSULINA GLARGINA DE AÇÃO LONGA">INSULINA GLARGINA DE AÇÃO LONGA</option>
+<option value="INSULINAS E ANÁLOGOS, AÇÃO INTERMEDIÁRIA">INSULINAS E ANÁLOGOS, AÇÃO INTERMEDIÁRIA</option>
+<option value="IODOTERAPIA">IODOTERAPIA</option>
+<option value="IRINOTECANO">IRINOTECANO</option>
+<option value="ISOTOPOS RADIOATIVOS ANTINEOPLASICOS">ISOTOPOS RADIOATIVOS ANTINEOPLASICOS</option>
+<option value="KIT DIAGNOSTICO PARA HEPATITE A">KIT DIAGNOSTICO PARA HEPATITE A</option>
+<option value="KIT DIAGNOSTICO PARA HEPATITE B">KIT DIAGNOSTICO PARA HEPATITE B</option>
+<option value="KIT PARA DETECCAO DE ANTICORPO AO HIV">KIT PARA DETECCAO DE ANTICORPO AO HIV</option>
+<option value="KIT PARA DETECCAO DE CITOQUERATINA">KIT PARA DETECCAO DE CITOQUERATINA</option>
+<option value="KIT PARA DIAGNOSTICO">KIT PARA DIAGNOSTICO</option>
+<option value="LAXANTES">LAXANTES</option>
+<option value="LAXANTES">LAXANTES</option>
+<option value="LAXANTES">LAXANTES</option>
+<option value="LAXANTES DE CONTATO EM ASSOCIAÇÃO">LAXANTES DE CONTATO EM ASSOCIAÇÃO</option>
+<option value="LAXANTES INCREMENTADORES DO BOLO INTESTINAL">LAXANTES INCREMENTADORES DO BOLO INTESTINAL</option>
+<option value="LAXANTES IRRITANTES OU ESTIMULANTES">LAXANTES IRRITANTES OU ESTIMULANTES</option>
+<option value="LAXANTES SALINOS ORAIS">LAXANTES SALINOS ORAIS</option>
+<option value="LAXANTES SUAVIZADORES OU EMOLIENTES">LAXANTES SUAVIZADORES OU EMOLIENTES</option>
+<option value="LENALIDOMIDA">LENALIDOMIDA</option>
+<option value="LÁGRIMAS ARTIFICIAIS E OUTRAS PREPARAÇÕES INERTES">LÁGRIMAS ARTIFICIAIS E OUTRAS PREPARAÇÕES INERTES</option>
+<option value="MACROLIDEOS">MACROLIDEOS</option>
+<option value="MACROLÍDEOS">MACROLÍDEOS</option>
+<option value="MEDIC P/ REMOCAO PARCIAL PELE, MUCOSA, IMPUREZA C/ ATIV S">MEDIC P/ REMOCAO PARCIAL PELE, MUCOSA, IMPUREZA C/ ATIV S</option>
+<option value="MEDICACAO ENERGETICA">MEDICACAO ENERGETICA</option>
+<option value="MEDICACAO ENERGETICA">MEDICACAO ENERGETICA</option>
+<option value="MEDICACAO HEMOSTATICA">MEDICACAO HEMOSTATICA</option>
+<option value="MEDICACAO PARA TRATAMENTO DA ACIDOSE METABOLICA">MEDICACAO PARA TRATAMENTO DA ACIDOSE METABOLICA</option>
+<option value="MEDICAMENTOS AFETANDO A ESTRUTURA ÓSSEA E MINERALIZAÇÃO">MEDICAMENTOS AFETANDO A ESTRUTURA ÓSSEA E MINERALIZAÇÃO</option>
+<option value="MEDICAMENTOS ATIVOS NA SECRECAO AQUOSA">MEDICAMENTOS ATIVOS NA SECRECAO AQUOSA</option>
+<option value="MEDICAMENTOS ATIVOS NA SECRECAO GORDUROSA">MEDICAMENTOS ATIVOS NA SECRECAO GORDUROSA</option>
+<option value="MEDICAMENTOS C/ ACAO NO MIOCARDIO">MEDICAMENTOS C/ ACAO NO MIOCARDIO</option>
+<option value="MEDICAMENTOS COM ACAO NO APARELHO AUDITIVO">MEDICAMENTOS COM ACAO NO APARELHO AUDITIVO</option>
+<option value="MEDICAMENTOS COM ACAO NO APARELHO VISUAL">MEDICAMENTOS COM ACAO NO APARELHO VISUAL</option>
+<option value="MEDICAMENTOS DINAMIZADOS COMPOSTOS">MEDICAMENTOS DINAMIZADOS COMPOSTOS</option>
+<option value="MEDICAMENTOS DINAMIZADOS DE COMPONENTE ÚNICO">MEDICAMENTOS DINAMIZADOS DE COMPONENTE ÚNICO</option>
+<option value="MEDICAMENTOS HIPOGLICEMIANTES ORAIS">MEDICAMENTOS HIPOGLICEMIANTES ORAIS</option>
+<option value="MEDICAMENTOS PARA ÚLCERA PÉPTICA E DOENÇAS DE REFLUXO GASTRESOFÁGICO">MEDICAMENTOS PARA ÚLCERA PÉPTICA E DOENÇAS DE REFLUXO GASTRESOFÁGICO</option>
+<option value="MEDICAMENTOS UTILIZADOS NO DIABETES">MEDICAMENTOS UTILIZADOS NO DIABETES</option>
+<option value="MEDICAMENTOS UTILIZADOS NO TRATAMENTO DA DEPENDÊNCIA DA NICOTINA">MEDICAMENTOS UTILIZADOS NO TRATAMENTO DA DEPENDÊNCIA DA NICOTINA</option>
+<option value="MEIOS DE CONTRASTE PARA IMAGENS DE RESSONÂNCIA MAGNÉTICA NUCLEAR">MEIOS DE CONTRASTE PARA IMAGENS DE RESSONÂNCIA MAGNÉTICA NUCLEAR</option>
+<option value="MELANIZANTES">MELANIZANTES</option>
+<option value="MEMANTINA">MEMANTINA</option>
+<option value="METFORMINA E VILDAGLIPTINA">METFORMINA E VILDAGLIPTINA</option>
+<option value="METRONIDAZOL">METRONIDAZOL</option>
+<option value="MICRORGANISMOS ANTIDIARRÉICOS">MICRORGANISMOS ANTIDIARRÉICOS</option>
+<option value="MIDRIATICOS">MIDRIATICOS</option>
+<option value="MINERALOCORTICOIDES">MINERALOCORTICOIDES</option>
+<option value="MIOTICOS">MIOTICOS</option>
+<option value="MODULADORES DO APETITE E PRODUTOS PARA DIETAS ESPECIAIS">MODULADORES DO APETITE E PRODUTOS PARA DIETAS ESPECIAIS</option>
+<option value="MODULADORES DO METABOLISMO E DA DIGESTAO">MODULADORES DO METABOLISMO E DA DIGESTAO</option>
+<option value="MODULADORES SELETIVOS DO RECEPTOR ESTROGÊNICO">MODULADORES SELETIVOS DO RECEPTOR ESTROGÊNICO</option>
+<option value="MONOFLUORFOSFATO DE SÓDIO">MONOFLUORFOSFATO DE SÓDIO</option>
+<option value="MONOVITAMINAS EXCETO VITAMINA K">MONOVITAMINAS EXCETO VITAMINA K</option>
+<option value="MOSTARDAS ALGUILANTES">MOSTARDAS ALGUILANTES</option>
+<option value="NANDROLONA">NANDROLONA</option>
+<option value="NEUROLEPTICOS">NEUROLEPTICOS</option>
+<option value="NEUROPSICOESTIMULANTES">NEUROPSICOESTIMULANTES</option>
+<option value="NEUROTONICO">NEUROTONICO</option>
+<option value="NITISINONA">NITISINONA</option>
+<option value="NITRITOS NITRATOS E SEMELHANTES">NITRITOS NITRATOS E SEMELHANTES</option>
+<option value="NITROFURANICOS">NITROFURANICOS</option>
+<option value="NITROSUREIAS ALQUILANTES">NITROSUREIAS ALQUILANTES</option>
+<option value="NUCELOSÍDEOS E NUCELOTÍDEOS INIBIDORES DA TRANSCRIPTASE REVERSA">NUCELOSÍDEOS E NUCELOTÍDEOS INIBIDORES DA TRANSCRIPTASE REVERSA</option>
+<option value="NULO">NULO</option>
+<option value="NUTRIENTES PARENTERAIS">NUTRIENTES PARENTERAIS</option>
+<option value="OCITOCICOS HORMONAIS">OCITOCICOS HORMONAIS</option>
+<option value="OCITOCICOS NAO HORMONAIS">OCITOCICOS NAO HORMONAIS</option>
+<option value="OFTALMOLÓGICOS">OFTALMOLÓGICOS</option>
+<option value="OLANZAPINA">OLANZAPINA</option>
+<option value="OMALIZUMABE">OMALIZUMABE</option>
+<option value="OPIÓIDES">OPIÓIDES</option>
+<option value="ORLISTATE">ORLISTATE</option>
+<option value="OUTRAS ASSOCIACOES DE QUIMIOTERAPICOS ANTINFECCIOSOS">OUTRAS ASSOCIACOES DE QUIMIOTERAPICOS ANTINFECCIOSOS</option>
+<option value="OUTRAS ASSOCIACOES DE SULFAS OU TRIMETOPRIMA">OUTRAS ASSOCIACOES DE SULFAS OU TRIMETOPRIMA</option>
+<option value="OUTRAS CEFALOSPORINAS E PENEMICOS">OUTRAS CEFALOSPORINAS E PENEMICOS</option>
+<option value="OUTRAS PREPARACOES PARA TERAPIA SINTOMATICA NASAL">OUTRAS PREPARACOES PARA TERAPIA SINTOMATICA NASAL</option>
+<option value="OUTRAS PREPARAÇÕES ANTIANÊMICAS">OUTRAS PREPARAÇÕES ANTIANÊMICAS</option>
+<option value="OUTRAS PREPARAÇÕES ANTIENXAQUECA">OUTRAS PREPARAÇÕES ANTIENXAQUECA</option>
+<option value="OUTRAS PREPARAÇÕES CARDÍACAS">OUTRAS PREPARAÇÕES CARDÍACAS</option>
+<option value="OUTRAS SOL P/ REPOS HIDROELETROLITICA E ALIM PARENTERAL">OUTRAS SOL P/ REPOS HIDROELETROLITICA E ALIM PARENTERAL</option>
+<option value="OUTROS AGENTES ANTIINFLAMATÓRIOS E ANTIREUMÁTICOS NÃO ESTEROIDAIS">OUTROS AGENTES ANTIINFLAMATÓRIOS E ANTIREUMÁTICOS NÃO ESTEROIDAIS</option>
+<option value="OUTROS AGENTES ANTINEOPLÁSICOS">OUTROS AGENTES ANTINEOPLÁSICOS</option>
+<option value="OUTROS AGENTES ANTINEOPLÁSICOS">OUTROS AGENTES ANTINEOPLÁSICOS</option>
+<option value="OUTROS AGENTES ANTITROMBÓTICOS">OUTROS AGENTES ANTITROMBÓTICOS</option>
+<option value="OUTROS AGENTES CONTRA AMEBÍASE E OUTRAS ENFERMIDADES CAUSADAS POR PROTOZOÁRIOS">OUTROS AGENTES CONTRA AMEBÍASE E OUTRAS ENFERMIDADES CAUSADAS POR PROTOZOÁRIOS</option>
+<option value="OUTROS AGENTES HEMATOLÓGICOS">OUTROS AGENTES HEMATOLÓGICOS</option>
+<option value="OUTROS AGENTES IMUNOSSUPRESSORES">OUTROS AGENTES IMUNOSSUPRESSORES</option>
+<option value="OUTROS AGENTES MODIFICADORES DE LIPÍDEOS">OUTROS AGENTES MODIFICADORES DE LIPÍDEOS</option>
+<option value="OUTROS ANALGÉSICOS E ANTIPIRÉTICOS">OUTROS ANALGÉSICOS E ANTIPIRÉTICOS</option>
+<option value="OUTROS ANALGÉSICOS E ANTIPIRÉTICOS">OUTROS ANALGÉSICOS E ANTIPIRÉTICOS</option>
+<option value="OUTROS ANSIOLÍTICOS">OUTROS ANSIOLÍTICOS</option>
+<option value="OUTROS ANTIALERGICOS">OUTROS ANTIALERGICOS</option>
+<option value="OUTROS ANTIANEMICOS">OUTROS ANTIANEMICOS</option>
+<option value="OUTROS ANTIANGINOSOS">OUTROS ANTIANGINOSOS</option>
+<option value="OUTROS ANTIBACTERIANOS">OUTROS ANTIBACTERIANOS</option>
+<option value="OUTROS ANTIBACTERIANOS BETA-LACTÂMICOS">OUTROS ANTIBACTERIANOS BETA-LACTÂMICOS</option>
+<option value="OUTROS ANTIBACTERIANOS PARA USO SISTÊMICO">OUTROS ANTIBACTERIANOS PARA USO SISTÊMICO</option>
+<option value="OUTROS ANTIBIOTICOS NAO CLASSIFICADOS NOS GRUPOS ANTERIORES">OUTROS ANTIBIÓTICOS NÃO CLASSIFICADOS NOS GRUPOS ANTERIORES</option>
+<option value="OUTROS ANTIBIÓTICOS CITOTÓXICOS">OUTROS ANTIBIÓTICOS CITOTÓXICOS</option>
+<option value="OUTROS ANTIDEPRESSIVOS">OUTROS ANTIDEPRESSIVOS</option>
+<option value="OUTROS ANTIEPILÉTICOS">OUTROS ANTIEPILÉTICOS</option>
+<option value="OUTROS ANTINEMÁTODOS">OUTROS ANTINEMÁTODOS</option>
+<option value="OUTROS ANTINEOPLASICOS">OUTROS ANTINEOPLÁSICOS</option>
+<option value="OUTROS ANTIPARASITARIOS PARA AFECCOES INTERNAS">OUTROS ANTIPARASITÁRIOS PARA AFEÇÕES INTERNAS</option>
+<option value="OUTROS ANTIPSICÓTICOS">OUTROS ANTIPSICÓTICOS</option>
+<option value="OUTROS ANTIVIRÓTICOS">OUTROS ANTIVIRÓTICOS</option>
+<option value="OUTROS COADJUVANTES DO TRATAMENTO DA DIARREIA">OUTROS COADJUVANTES DO TRATAMENTO DA DIARREIA</option>
+<option value="OUTROS DERIVADOS DO SANGUE E SUBSTITUTOS">OUTROS DERIVADOS DO SANGUE E SUBSTITUTOS</option>
+<option value="OUTROS DIGESTIVOS">OUTROS DIGESTIVOS</option>
+<option value="OUTROS FÁRMACOS COM AÇÃO NO SISTEMA NERVOSO CENTRAL">OUTROS FÁRMACOS COM AÇÃO NO SISTEMA NERVOSO CENTRAL</option>
+<option value="OUTROS FÁRMACOS USADOS EM TRANSTORNOS DO SISTEMA MÚSCULO-ESQUELÉTICO">OUTROS FÁRMACOS USADOS EM TRANSTORNOS DO SISTEMA MÚSCULO-ESQUELÉTICO</option>
+<option value="OUTROS HEMOSTÁTICOS SISTÊMICOS">OUTROS HEMOSTÁTICOS SISTÊMICOS</option>
+<option value="OUTROS HIPNÓTICOS E SEDATIVOS">OUTROS HIPNÓTICOS E SEDATIVOS</option>
+<option value="OUTROS HORMONIOS E MODULADORES DO METABOLISMO E DA DIGESTAO">OUTROS HORMÔNIOS E MODULADORES DO METABOLISMO E DA DIGESTÃO</option>
+<option value="OUTROS HORMONIOS MEDIADORES E PRODUTOS EQUIVALENTES">OUTROS HORMÔNIOS MEDIADORES E PRODUTOS EQUIVALENTES</option>
+<option value="OUTROS LAXANTES">OUTROS LAXANTES</option>
+<option value="OUTROS MEDICAMENTOS AFETANDO A ESTRUTURA E A MINERALIZAÇÃO ÓSSEA">OUTROS MEDICAMENTOS AFETANDO A ESTRUTURA E A MINERALIZAÇÃO ÓSSEA</option>
+<option value="OUTROS MEDICAMENTOS ANTI-DEMÊNCIA">OUTROS MEDICAMENTOS ANTI-DEMÊNCIA</option>
+<option value="OUTROS MEDICAMENTOS ANTIASMATICOS">OUTROS MEDICAMENTOS ANTIASMÁTICOS</option>
+<option value="OUTROS MEDICAMENTOS COM ACAO NO APARELHO VISUAL">OUTROS MEDICAMENTOS COM AÇÃO NO APARELHO VISUAL</option>
+<option value="OUTROS MEDICAMENTOS COM AÇÃO NO SISTEMA NERVOSO">OUTROS MEDICAMENTOS COM AÇÃO NO SISTEMA NERVOSO</option>
+<option value="OUTROS MEDICAMENTOS DE ACAO NO APARELHO CARDIOVASCULAR">OUTROS MEDICAMENTOS DE AÇÃO NO APARELHO CARDIOVASCULAR</option>
+<option value="OUTROS MEDICAMENTOS PARA TRANSTORNOS DO SISTEMA MÚSCULO-ESQUELÉTICO">OUTROS MEDICAMENTOS PARA TRANSTORNOS DO SISTEMA MÚSCULO-ESQUELÉTICO</option>
+<option value="OUTROS MEDICAMENTOS QUE ATUAM SOBRE O SISTEMA NERVOSO">OUTROS MEDICAMENTOS QUE ATUAM SOBRE O SISTEMA NERVOSO</option>
+<option value="OUTROS MEDICAMENTOS USADOS NO TRATAMENTO DA TUBERCULOSE">OUTROS MEDICAMENTOS USADOS NO TRATAMENTO DA TUBERCULOSE</option>
+<option value="OUTROS MODULADORES DO APETITE E SUPLEMENTOS DIETETICOS">OUTROS MODULADORES DO APETITE E SUPLEMENTOS DIETÉTICOS</option>
+<option value="OUTROS OFTALMOLÓGICOS">OUTROS OFTALMOLÓGICOS</option>
+<option value="OUTROS OPIÓIDES">OUTROS OPIÓIDES</option>
+<option value="OUTROS PRODS NAO ENQUADRADOS EM CLASSE TERAPEUTICA ESPECIF">OUTROS PRODUTOS NÃO ENQUADRADOS EM CLASSE TERAPÊUTICA ESPECÍFICA</option>
+<option value="OUTROS PRODUTOS ANTI-HEMORRAGICOS">OUTROS PRODUTOS ANTI-HEMORRÁGICOS</option>
+<option value="OUTROS PRODUTOS CARDÍACOS EM ASSOCIAÇÃO">OUTROS PRODUTOS CARDÍACOS EM ASSOCIAÇÃO</option>
+<option value="OUTROS PRODUTOS COM ACAO IMUNOPROTETORA">OUTROS PRODUTOS COM AÇÃO IMUNOPROTETORA</option>
+<option value="OUTROS PRODUTOS COM ACAO NA PELE E MUCOSAS">OUTROS PRODUTOS COM AÇÃO NA PELE E MUCOSAS</option>
+<option value="OUTROS PRODUTOS COM ACAO NO APARELHO CARDIOVASCULAR">OUTROS PRODUTOS COM AÇÃO NO APARELHO CARDIOVASCULAR</option>
+<option value="OUTROS PRODUTOS COM ACAO NO MIOCARDIO E SISTEMA DE CONDUCAO">OUTROS PRODUTOS COM AÇÃO NO MIOCÁRDIO E SISTEMA DE CONDUÇÃO</option>
+<option value="OUTROS PRODUTOS COM ACAO NO SISTEMA MUSCULO ESQUELETICO">OUTROS PRODUTOS COM AÇÃO NO SISTEMA MÚSCULO-ESQUELÉTICO</option>
+<option value="OUTROS PRODUTOS COM ACAO NO TRATO URINARIO">OUTROS PRODUTOS COM AÇÃO NO TRATO URINÁRIO</option>
+<option value="OUTROS PRODUTOS DERMATOLÓGICOS">OUTROS PRODUTOS DERMATOLÓGICOS</option>
+<option value="OUTROS PRODUTOS PARA O APARELHO DIGESTIVO E METABOLISMO">OUTROS PRODUTOS PARA O APARELHO DIGESTIVO E METABOLISMO</option>
+<option value="OUTROS PRODUTOS PARA O APARELHO RESPIRATORIO">OUTROS PRODUTOS PARA O APARELHO RESPIRATÓRIO</option>
+<option value="OUTROS PRODUTOS PARA O SISTEMA RESPIRATÓRIO">OUTROS PRODUTOS PARA O SISTEMA RESPIRATÓRIO</option>
+<option value="OUTROS PRODUTOS PARA O TRATO ALIMENTAR E METABOLISMO">OUTROS PRODUTOS PARA O TRATO ALIMENTAR E METABOLISMO</option>
+<option value="OUTROS PRODUTOS PARA O TRATO ALIMENTAR E METABOLISMO">OUTROS PRODUTOS PARA O TRATO ALIMENTAR E METABOLISMO</option>
+<option value="OUTROS PRODUTOS PARA REMOCAO DE IMPUREZAS DO TEGUMENTO">OUTROS PRODUTOS PARA REMOÇÃO DE IMPUREZAS DO TEGUMENTO</option>
+<option value="OUTROS PRODUTOS PARA USO EM GINECOLOGIA E OBSTETRICIA">OUTROS PRODUTOS PARA USO EM GINECOLOGIA E OBSTETRÍCIA</option>
+<option value="OUTROS PRODUTOS QUE ATUAM NO SANGUE E HEMATOPOIESE">OUTROS PRODUTOS QUE ATUAM NO SANGUE E HEMATOPOIESE</option>
+<option value="OUTROS PRODUTOS QUE ATUAM SOBRE O SISTEMA NERVOSO">OUTROS PRODUTOS QUE ATUAM SOBRE O SISTEMA NERVOSO</option>
+<option value="OUTROS PRODUTOS UROLÓGICOS">OUTROS PRODUTOS UROLÓGICOS</option>
+<option value="OUTROS PRODUTOS UROLÓGICOS EXCLUINDO ANTIESPASMÓDICOS">OUTROS PRODUTOS UROLÓGICOS EXCLUINDO ANTIESPASMÓDICOS</option>
+<option value="OUTROS PSICOLEPTICOS">OUTROS PSICOLEPTICOS</option>
+<option value="OUTROS SUPLEMS MINERAIS EXCETO DE FERRO E P/ REHIDRATACAO">OUTROS SUPLEMS MINERAIS EXCETO DE FERRO E P/ REHIDRATACAO</option>
+<option value="OUTROS SUPRESSORES DA TOSSE">OUTROS SUPRESSORES DA TOSSE</option>
+<option value="OUTROS VASODILATADORES UTILIZADOS EM DOENÇAS CARDÍACAS">OUTROS VASODILATADORES UTILIZADOS EM DOENÇAS CARDÍACAS</option>
+<option value="OXALIPLATINA">OXALIPLATINA</option>
+<option value="OXICANS">OXICANS</option>
+<option value="OXIGÊNIO">OXIGÊNIO</option>
+<option value="OXITOCINA E ANÁLOGOS">OXITOCINA E ANÁLOGOS</option>
+<option value="PARACETAMOL">PARACETAMOL</option>
+<option value="PENICILINA DE AMPLO ESPECTRO">PENICILINA DE AMPLO ESPECTRO</option>
+<option value="PENICILINA G E DERIVADOS (BENZILPENICILINAS)">PENICILINA G E DERIVADOS (BENZILPENICILINAS)</option>
+<option value="PENICILINAS ATIVA EM GRAM-NEGATIVOS">PENICILINAS ATIVA EM GRAM-NEGATIVOS</option>
+<option value="PENICILINAS DE AMPLO ESPECTRO">PENICILINAS DE AMPLO ESPECTRO</option>
+<option value="PENICILINAS PENICILINASE-RESISTENTES">PENICILINAS PENICILINASE-RESISTENTES</option>
+<option value="PENICILINAS RESISTENTES À BETA-LACTAMASE">PENICILINAS RESISTENTES À BETA-LACTAMASE</option>
+<option value="PERTECNETATO DE TECNÉCIO (99MTC)">PERTECNETATO DE TECNÉCIO (99MTC)</option>
+<option value="PIFENIDONA">PIFENIDONA</option>
+<option value="PIRAZOLONAS">PIRAZOLONAS</option>
+<option value="POLIPEPTIDEOS ANTIBIOTICOS">POLIPEPTIDEOS ANTIBIOTICOS</option>
+<option value="POLIVITAMINICOS + SAIS MINERAIS">POLIVITAMINICOS + SAIS MINERAIS</option>
+<option value="POLIVITAMINICOS COM MINERAIS">POLIVITAMINICOS COM MINERAIS</option>
+<option value="POLIVITAMINICOS SEM MINERAIS">POLIVITAMINICOS SEM MINERAIS</option>
+<option value="PRAMIPEXOL">PRAMIPEXOL</option>
+<option value="PREPARACOES DE ACAO NASAL">PREPARACOES DE ACAO NASAL</option>
+<option value="PREPARAÇÕES ANTIGLAUCOMA E MIÓTICOS">PREPARAÇÕES ANTIGLAUCOMA E MIÓTICOS</option>
+<option value="PREPARAÇÕES ANTIOBESIDADE, EXCLUINDO PRODUTOS DIETÉTICOS">PREPARAÇÕES ANTIOBESIDADE, EXCLUINDO PRODUTOS DIETÉTICOS</option>
+<option value="PREPARAÇÕES ESTOMATOLÓGICAS">PREPARAÇÕES ESTOMATOLÓGICAS</option>
+<option value="PREPARAÇÕES HORMONAIS PARA USO SISTÊMICO, EXCLUINDO HORMÔNIOS SEXUAIS E INSULINAS">PREPARAÇÕES HORMONAIS PARA USO SISTÊMICO, EXCLUINDO HORMÔNIOS SEXUAIS E INSULINAS</option>
+<option value="PRODS GINECOLOGICOS ANTINFECC TOPICOS ASSOC MEDICAMENTOSAS">PRODS GINECOLOGICOS ANTINFECC TOPICOS ASSOC MEDICAMENTOSAS</option>
+<option value="PRODS P/AUX DIAGS HISTOLOGS QUIM/FARMACOL NAO RADIOATIVOS">PRODS P/AUX DIAGS HISTOLOGS QUIM/FARMACOL NAO RADIOATIVOS</option>
+<option value="PRODUTO AUXILIAR EM CONTRASTES RADIOLOGICOS">PRODUTO AUXILIAR EM CONTRASTES RADIOLOGICOS</option>
+<option value="PRODUTO FARMACOPEICO">PRODUTO FARMACOPEICO</option>
+<option value="PRODUTO P.TERAPIA SINTOMATICA DA GRIPE">PRODUTO P.TERAPIA SINTOMATICA DA GRIPE</option>
+<option value="PRODUTO PARA O APARELHO RESPIRATORIO">PRODUTO PARA O APARELHO RESPIRATORIO</option>
+<option value="PRODUTO PARA TRATAMENTO DA HIPERPOTASSEMIA">PRODUTO PARA TRATAMENTO DA HIPERPOTASSEMIA</option>
+<option value="PRODUTO PARA TRATAMENTO DA TRICOMONIASE">PRODUTO PARA TRATAMENTO DA TRICOMONIASE</option>
+<option value="PRODUTOS A BASE DE CALCIO-ASSOCIACOES MEDICAMENTOSAS">PRODUTOS A BASE DE CALCIO-ASSOCIACOES MEDICAMENTOSAS</option>
+<option value="PRODUTOS A BASE DE VIT B 12-ASSOCIACOES MEDICAMENTOSAS">PRODUTOS A BASE DE VIT B 12-ASSOCIACOES MEDICAMENTOSAS</option>
+<option value="PRODUTOS ANTI-ACNE">PRODUTOS ANTI-ACNE</option>
+<option value="PRODUTOS ANTIOBESIDADE DE AÇÃO PERIFÉRICA">PRODUTOS ANTIOBESIDADE DE AÇÃO PERIFÉRICA</option>
+<option value="PRODUTOS COM ACAO UTERINA EXCLUSIVE PROTAGLANDINAS">PRODUTOS COM ACAO UTERINA EXCLUSIVE PROTAGLANDINAS</option>
+<option value="PRODUTOS CORRELATOS PARA USO EM OFTALMOLOGIA">PRODUTOS CORRELATOS PARA USO EM OFTALMOLOGIA</option>
+<option value="PRODUTOS GINECOLOGICOS ANTIINFECCIOSOS TOPICOS ASSOCIACAO MEDICAMENTOSA">PRODUTOS GINECOLOGICOS ANTIINFECCIOSOS TOPICOS ASSOCIACAO MEDICAMENTOSA</option>
+<option value="PRODUTOS GINECOLOGICOS ANTINFECCIOSOS TOPICOS SIMPLES">PRODUTOS GINECOLOGICOS ANTINFECCIOSOS TOPICOS SIMPLES</option>
+<option value="PRODUTOS GINECOLOGICOS TOPICOS">PRODUTOS GINECOLOGICOS TOPICOS</option>
+<option value="PRODUTOS HOMEOPATICOS">PRODUTOS HOMEOPATICOS</option>
+<option value="PRODUTOS HOMEOPATICOS-COMPONENTE UNICO">PRODUTOS HOMEOPATICOS-COMPONENTE UNICO</option>
+<option value="PRODUTOS NAO ENQUADRADOS EM CLASSES TERAPEUTICAS">PRODUTOS NAO ENQUADRADOS EM CLASSES TERAPEUTICAS</option>
+<option value="PRODUTOS NATURAIS">PRODUTOS NATURAIS</option>
+<option value="PRODUTOS NATURAIS ASSOCIADOS">PRODUTOS NATURAIS ASSOCIADOS</option>
+<option value="PRODUTOS NATURAIS SIMPLES">PRODUTOS NATURAIS SIMPLES</option>
+<option value="PRODUTOS ODONTOLOGICOS">PRODUTOS ODONTOLOGICOS</option>
+<option value="PRODUTOS PARA DIAGNOSTICO POR IMAGEM">PRODUTOS PARA DIAGNOSTICO POR IMAGEM</option>
+<option value="PRODUTOS PARA DIALISE">PRODUTOS PARA DIALISE</option>
+<option value="PRODUTOS PARA DIETAS ESPECIAIS">PRODUTOS PARA DIETAS ESPECIAIS</option>
+<option value="PRODUTOS PARA HEMODIALISE">PRODUTOS PARA HEMODIALISE</option>
+<option value="PRODUTOS PARA OROFARINGE">PRODUTOS PARA OROFARINGE</option>
+<option value="PRODUTOS PARA PROCEDIMENTOS ESPECIALIZADOS">PRODUTOS PARA PROCEDIMENTOS ESPECIALIZADOS</option>
+<option value="PRODUTOS PARA TERAPIA DE INTOXICACOES">PRODUTOS PARA TERAPIA DE INTOXICACOES</option>
+<option value="PRODUTOS PARA TERAPIA NASAL DE ACAO ESPECIFICA">PRODUTOS PARA TERAPIA NASAL DE ACAO ESPECIFICA</option>
+<option value="PRODUTOS PARA TERAPIA SINTOMATICA DA GRIPE">PRODUTOS PARA TERAPIA SINTOMATICA DA GRIPE</option>
+<option value="PRODUTOS PARA USO EM CIRURGIA">PRODUTOS PARA USO EM CIRURGIA</option>
+<option value="PRODUTOS PARA USO EM ODONTOLOGIA">PRODUTOS PARA USO EM ODONTOLOGIA</option>
+<option value="PRODUTOS PARA VIAS URINARIAS">PRODUTOS PARA VIAS URINARIAS</option>
+<option value="PROFILATICOS DA CARIE">PROFILATICOS DA CARIE</option>
+<option value="PROGESTAGENOS SIMPLES">PROGESTAGENOS SIMPLES</option>
+<option value="PROPAFENONA">PROPAFENONA</option>
+<option value="PROPULSIVOS">PROPULSIVOS</option>
+<option value="PROSTAGLANDINAS">PROSTAGLANDINAS</option>
+<option value="PROSTAGLANDINAS">PROSTAGLANDINAS</option>
+<option value="PROSTAGLANDINAS">PROSTAGLANDINAS</option>
+<option value="PROTECAO, APARENCIA E CICATRIZACAO DA PELE E MUCOSAS">PROTECAO, APARENCIA E CICATRIZACAO DA PELE E MUCOSAS</option>
+<option value="PSEUDOEFEDRINA">PSEUDOEFEDRINA</option>
+<option value="PSICOANALETICOS">PSICOANALETICOS</option>
+<option value="PSICOANALETICOS-ASSOCIACAO COM OUTROS FARMACOS">PSICOANALETICOS-ASSOCIACAO COM OUTROS FARMACOS</option>
+<option value="PSICOANALÉPTICOS">PSICOANALÉPTICOS</option>
+<option value="PSICOLEPTICOS">PSICOLEPTICOS</option>
+<option value="PSICOLÉPTICOS">PSICOLÉPTICOS</option>
+<option value="QUIMIOTERAPICO">QUIMIOTERAPICO</option>
+<option value="QUINOLONAS ANTIBACTERIANAS">QUINOLONAS ANTIBACTERIANAS</option>
+<option value="RECALCIFICANTE">RECALCIFICANTE</option>
+<option value="REIDRATANTES ORAIS">REIDRATANTES ORAIS</option>
+<option value="REIDRATANTES PARENTERAIS">REIDRATANTES PARENTERAIS</option>
+<option value="RELAXANTES MUSCULARES">RELAXANTES MUSCULARES</option>
+<option value="RELAXANTES MUSCULARES">RELAXANTES MUSCULARES</option>
+<option value="RELAXANTES MUSCULARES">RELAXANTES MUSCULARES</option>
+<option value="RELAXANTES MUSCULARES CENTRAIS SIMPLES">RELAXANTES MUSCULARES CENTRAIS SIMPLES</option>
+<option value="RELAXANTES MUSCULARES CENTRAIS SIMPLES">RELAXANTES MUSCULARES CENTRAIS SIMPLES</option>
+<option value="RELAXANTES MUSCULARES CENTRAIS-ASSOCIACOES MEDICAMENTOSAS">RELAXANTES MUSCULARES CENTRAIS-ASSOCIACOES MEDICAMENTOSAS</option>
+<option value="REMOVEDORES DE SECRECAO DO CONDUTO AUDITIVO EXTERNO">REMOVEDORES DE SECRECAO DO CONDUTO AUDITIVO EXTERNO</option>
+<option value="REPOSICAO HIDROELETROLITICA E ALIMENTACAO PARENTERAL">REPOSICAO HIDROELETROLITICA E ALIMENTACAO PARENTERAL</option>
+<option value="REPOSITOR DE CALCIO">REPOSITOR DE CALCIO</option>
+<option value="RETINÓIDES PARA TRATAMENTO DA ACNE (PARA USO TÓPICO)">RETINÓIDES PARA TRATAMENTO DA ACNE (PARA USO TÓPICO)</option>
+<option value="RIFAMPICINAS">RIFAMPICINAS</option>
+<option value="RIFAXIMINA">RIFAXIMINA</option>
+<option value="RITUXIMABE">RITUXIMABE</option>
+<option value="RIVASTIGMINA">RIVASTIGMINA</option>
+<option value="RUBEFACIENTES">RUBEFACIENTES</option>
+<option value="SALBUTAMOL">SALBUTAMOL</option>
+<option value="SANGUE TOTAL OU PLASMA">SANGUE TOTAL OU PLASMA</option>
+<option value="SANGUE, DERIVADOS E SUBSTITUTOS EXCETO IMUNOPROTECAO">SANGUE, DERIVADOS E SUBSTITUTOS EXCETO IMUNOPROTECAO</option>
+<option value="SENSIBILIZADORES UTILIZADOS EM TERAPIA FOTODINÂMICA/RADIAÇÃO">SENSIBILIZADORES UTILIZADOS EM TERAPIA FOTODINÂMICA/RADIAÇÃO</option>
+<option value="SIBUTRAMINA">SIBUTRAMINA</option>
+<option value="SIMPATICOMIMÉTICOS, MONODROGAS">SIMPATICOMIMÉTICOS, MONODROGAS</option>
+<option value="SISTEMA GENITOURINÁRIO E HORMÔNIOS SEXUAIS">SISTEMA GENITOURINÁRIO E HORMÔNIOS SEXUAIS</option>
+<option value="SISTEMA RESPIRATÓRIO">SISTEMA RESPIRATÓRIO</option>
+<option value="SOLUCAO CAPILAR">SOLUCAO CAPILAR</option>
+<option value="SOLUCOES ISOSMOTICAS SALINAS SIMPLES">SOLUCOES ISOSMOTICAS SALINAS SIMPLES</option>
+<option value="SOLUCOES PARA DIALISE PERITONIAL">SOLUCOES PARA DIALISE PERITONIAL</option>
+<option value="SOLUÇÕES ELETROLÍTICAS">SOLUÇÕES ELETROLÍTICAS</option>
+<option value="SOLUÇÕES PARA IRRIGAÇÃO">SOLUÇÕES PARA IRRIGAÇÃO</option>
+<option value="SOLUÇÕES PARA NUTRIÇÃO PARENTERAL">SOLUÇÕES PARA NUTRIÇÃO PARENTERAL</option>
+<option value="SOLUÇÕES QUE AJUSTAM O BALANÇO ELETROLÍTICO">SOLUÇÕES QUE AJUSTAM O BALANÇO ELETROLÍTICO</option>
+<option value="SOLUÇÕES SALINAS">SOLUÇÕES SALINAS</option>
+<option value="SOLVENTES E AGENTES DILUENTES, INCLUINDO SOLUÇÕES PARA IRRIGAÇÃO">SOLVENTES E AGENTES DILUENTES, INCLUINDO SOLUÇÕES PARA IRRIGAÇÃO</option>
+<option value="SOROS IMUNOPROTETORES">SOROS IMUNOPROTETORES</option>
+<option value="SUBSTANCIA SEM CLASSIFICACAO TERAPEUTICA">SUBSTANCIA SEM CLASSIFICACAO TERAPEUTICA</option>
+<option value="SUBSTITUTOS DO PLASMA E EXPANSORES PLASMATICOS">SUBSTITUTOS DO PLASMA E EXPANSORES PLASMATICOS</option>
+<option value="SULFAS">SULFAS</option>
+<option value="SULFAS SIMPLES">SULFAS SIMPLES</option>
+<option value="SULFONAMIDAS, DERIVADOS DA URÉIA">SULFONAMIDAS, DERIVADOS DA URÉIA</option>
+<option value="SULFONATOS DE ALQUILA">SULFONATOS DE ALQUILA</option>
+<option value="SUPLEMENTOS DIETETICOS PROTEICOS">SUPLEMENTOS DIETETICOS PROTEICOS</option>
+<option value="SUPRESSORES DA REABSORCAO OSSEA">SUPRESSORES DA REABSORCAO OSSEA</option>
+<option value="TAXANOS">TAXANOS</option>
+<option value="TERAPIA BILIAR">TERAPIA BILIAR</option>
+<option value="TERAPIA CARDÍACA">TERAPIA CARDÍACA</option>
+<option value="TERAPIA ENDÓCRINA">TERAPIA ENDÓCRINA</option>
+<option value="TERAPIA TRADICIONAL DAS AFECCOES RESPIRATORIAS">TERAPIA TRADICIONAL DAS AFECCOES RESPIRATORIAS</option>
+<option value="TERAPIA VARICOSA INCLUSIVE ANTI-HEMORROIDARIOS">TERAPIA VARICOSA INCLUSIVE ANTI-HEMORROIDARIOS</option>
+<option value="TODOS OS OUTROS PRODUTOS TERAPÊUTICOS">TODOS OS OUTROS PRODUTOS TERAPÊUTICOS</option>
+<option value="TRATO ALIMENTAR E METABOLISMO">TRATO ALIMENTAR E METABOLISMO</option>
+<option value="TRIMETAZIDINA">TRIMETAZIDINA</option>
+<option value="TRIMETOPRIMA EM ASSOCIACAO COM SULFAS">TRIMETOPRIMA EM ASSOCIACAO COM SULFAS</option>
+<option value="TUBERCULOSTATICOS">TUBERCULOSTATICOS</option>
+<option value="TUBERCULOSTATICOS E HANSENOSTATICOS">TUBERCULOSTATICOS E HANSENOSTATICOS</option>
+<option value="UNGUENTOS PERCUTANEOS E INALANTES">UNGUENTOS PERCUTANEOS E INALANTES</option>
+<option value="VACINAS">VACINAS</option>
+<option value="VACINAS">VACINAS</option>
+<option value="VACINAS ANTIPNEUMOCOCOS">VACINAS ANTIPNEUMOCOCOS</option>
+<option value="VACINAS ANTITUBERCULOSE">VACINAS ANTITUBERCULOSE</option>
+<option value="VACINAS CONTRA A GRIPE">VACINAS CONTRA A GRIPE</option>
+<option value="VACINAS CONTRA A HEPATITE">VACINAS CONTRA A HEPATITE</option>
+<option value="VASOCONSTRITORES E HIPERTENSORES">VASOCONSTRITORES E HIPERTENSORES</option>
+<option value="VASODILATADORES">VASODILATADORES</option>
+<option value="VASODILATADORES CEREBRAIS">VASODILATADORES CEREBRAIS</option>
+<option value="VASODILATADORES PERIFERICOS">VASODILATADORES PERIFERICOS</option>
+<option value="VILDAGLIPTINA">VILDAGLIPTINA</option>
+<option value="VITAMINA B1 (MONODROGA)">VITAMINA B1 (MONODROGA)</option>
+<option value="VITAMINA B12 (CIANOCOBALAMINA E ANÁLOGOS)">VITAMINA B12 (CIANOCOBALAMINA E ANÁLOGOS)</option>
+<option value="VITAMINA D E ANÁLOGOS">VITAMINA D E ANÁLOGOS</option>
+<option value="VITAMINA K">VITAMINA K</option>
+<option value="VITAMINA K SIMPLES OU EM ASSOCIACOES MEDICAMENTOSAS">VITAMINA K SIMPLES OU EM ASSOCIACOES MEDICAMENTOSAS</option>
+<option value="VITAMINAS">VITAMINAS</option>
+<option value="VITAMINAS">VITAMINAS</option>
+<option value="VITAMINAS">VITAMINAS</option>
+<option value="VITAMINAS E SUPLEMENTOS MINERAIS">VITAMINAS E SUPLEMENTOS MINERAIS</option>
+<option value="VITAMINAS OU MINERAIS ASSOCIADOS A OUTROS FARMACOS">VITAMINAS OU MINERAIS ASSOCIADOS A OUTROS FARMACOS</option>
+<option value="VITAMINAS, OUTRAS ASSOCIAÇÕES">VITAMINAS, OUTRAS ASSOCIAÇÕES</option>
+<option value="VÁRIOS PRODUTOS PARA O TRATO ALIMENTAR E METABOLISMO">VÁRIOS PRODUTOS PARA O TRATO ALIMENTAR E METABOLISMO</option>
+<option value="ÁCIDO ACETILSALICÍLICO, ASSOCIAÇÕES COM PSICOLÉPTICOS">ÁCIDO ACETILSALICÍLICO, ASSOCIAÇÕES COM PSICOLÉPTICOS</option>
+<option value="ÁCIDO ASCÓRBICO (VITAMINA C) (MONODROGA)">ÁCIDO ASCÓRBICO (VITAMINA C) (MONODROGA)</option>
+<option value="ÉTERES AMINOALQUÍLICOS COM ATIVIDADE ANTI-HISTAMÍNICA">ÉTERES AMINOALQUÍLICOS COM ATIVIDADE ANTI-HISTAMÍNICA</option>
+            </select>
+            <span class="error" id="class_terap_Error"></span>
+
+            <label for="comp">Princípio Ativo:</label>
+            <input type="text" id="comp" name="comp" placeholder="Ex: Fosfato de cálcio dibásico di-hidratado" >
+            <span class="error" id="comp_error"></span>
+
+            <label for="dosagem">Dosagem: *</label>
+            <input type="text" id="dosagem" name="dosagem" placeholder="Ex: 35mg por semana" required>
+            <span class="error" id="dosagem_error"></span>
+
+            <label for="indic">Indicações:</label>
+            <input type="text" id="indic" name="indic" placeholder="Ex: Anemia, tontura">
+            <span class="error" id="indic_error"></span>
+
+            <label for="contra_indic">Contraindicações: *</label>
+            <input type="text" id="contra_indic" name="contra_indic" placeholder="Ex: mulheres grávidas, pessoas acima de 60 anos" required>
+            <span class="error" id="contra_indic_error"></span>
+
+            <label for="efeitos_adv">Efeitos Adversos: *</label>
+            <input type="text" id="efeitos_adv" name="efeitos_adv" placeholder="Ex: Corisa, exaqueca, sinusite" required>
+            <span class="error" id="efeitos_adv_error"></span>
+
+            <label for="cond_armaz">Condições Especiais de Armazenamento:</label>
+            <input type="text" id="cond_armaz" name="cond_armaz" placeholder="Ex: Em temperaturas abaixo de 5°C" required>
+            <span class="error" id="cond_armaz_error"></span>
+            
+        <button type="submit">Cadastrar</button>
+        </form>
+    </div>
+
+    <script>
+       document.getElementById('medForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+    let isValid = true;
+
+    document.querySelectorAll('.error').forEach(error => error.textContent = '');
+
+    if (cod_med.value.trim() === '') {
+        med_error.textContent = 'O código de identificação do medicamento deve ser inserido.';
+        isValid = false;
+    }
+    if (nome_med.value.trim() === '') {
+        nome_med_error.textContent = 'O nome do medicamento deve ser inserido.';
+        isValid = false;
+    }
+    if (cod_anvisa.value.trim() === '') {
+        anvisa_error.textContent = 'O código Anvisa deve ser inserido.';
+        isValid = false;
+    }
+    if (lote_med.value.trim() === '') { 
+        lote_error.textContent = 'O lote do medicamento deve ser inserido.';
+        isValid = false;
+    }
+    if (validade.value.trim() === '') {
+        validade_error.textContent = 'A validade deve ser inserida.';
+        isValid = false;
+    }
+    if (class_terap.value.trim() === '') {
+        class_terap_Error.textContent = 'A classe terapêutica do medicamento deve ser inserida.';
+        isValid = false;
+    }
+    if (dosagem.value.trim() === '') {
+        dosagem_error.textContent = 'A dosagem deve ser inserida.';
+        isValid = false;
+    }
+    if (contra_indic.value.trim() === '') {
+        contra_indic_error.textContent = 'As contra-indicações devem ser inseridas.';
+        isValid = false;
+    }
+    if (efeitos_adv.value.trim() === '') {
+        efeitos_adv_error.textContent = 'Os efeitos adversos devem ser inseridos.';
+        isValid = false;
+    }
+    if (cond_armaz.value.trim() === '') {
+        cond_armaz_error.textContent = 'As condições de armazenamento devem ser inseridas.';
+        isValid = false;
+    }
+
+    if (isValid) {
+        alert('Formulário enviado com sucesso!');
+    }
+});
+    </script>
+</body>
+</html>
